@@ -1,0 +1,17 @@
+# QNX 8.0 IFS buildfile -- sensor gateway, x86_64 QEMU target
+[virtual=x86_64,multiboot] boot = {
+    startup-x86
+    PATH=/proc/boot procnto-smp-instr
+}
+[type=link] /bin/sh=/proc/boot/ksh
+[+script] .script = {
+    devc-con -e
+    reopen /dev/con1
+    io-pkt-v6-hc -d e1000
+    sensorhub --config /etc/sensorhub.conf
+    [+session] sh
+}
+ksh
+sensorhub
+io-pkt-v6-hc
+/etc/sensorhub.conf=sensorhub.conf

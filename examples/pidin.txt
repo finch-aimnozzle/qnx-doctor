@@ -1,0 +1,9 @@
+     pid tid name            state     blocked    prio
+       1   1 procnto-smp     READY                 255
+    4102   1 io-pkt-v6-hc    RECEIVE               21
+    4102   2 io-pkt-v6-hc    CONDVAR   4102        21
+    6201   1 sensorhub       READY                 30
+    6201   2 sensorhub       MUTEX     6300        30
+    6300   1 logger          READY                 10
+    6400   1 dashboard       SEND      6201        12
+    6500   1 shell           RECEIVE               10
